@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Day Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-title">
+    <h1>🎂 Birthday Day Calculator</h1>
+    <p>Find out which day you were born, your exact age, and much more</p>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ===== INPUT CARD ===== -->
+    <div class="hero">
+      <p class="subtitle">Enter your birth date below</p>
+      <div class="field-row">
+
+        <div class="field sm">
+          <label>Day</label>
+          <input type="number" id="bDay" min="1" max="31" placeholder="16" oninput="liveCheck()" />
+        </div>
+
+        <div class="field lg">
+          <label>Month</label>
+          <select id="bMonth" onchange="liveCheck()">
+            <option value="">— select month —</option>
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="2">March</option>
+            <option value="3">April</option>
+            <option value="4">May</option>
+            <option value="5">June</option>
+            <option value="6">July</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">October</option>
+            <option value="10">November</option>
+            <option value="11">December</option>
+          </select>
+        </div>
+
+        <div class="field md">
+          <label>Year</label>
+          <input type="number" id="bYear" min="1900" max="2025" placeholder="2005" oninput="liveCheck()" />
+        </div>
+
+        <button class="calc-btn" onclick="calculate()">Calculate ↗</button>
+      </div>
+
+      <!-- Error message -->
+      <p class="err" id="errMsg"></p>
+    </div>
+
+
+    <!-- ===== RESULTS (hidden until calculated) ===== -->
+    <div id="results">
+
+      <!-- Day hero card -->
+      <div class="day-hero fade-in">
+        <div class="day-badge" id="dayBadge"></div>
+        <div class="day-text">
+          <h2 id="bigDay"></h2>
+          <p id="fullDateLine"></p>
+        </div>
+      </div>
+      <!-- Confetti dots -->
+      <div class="confetti-row" id="confettiRow"></div>
+
+
+      <!-- Stat cards -->
+      <div class="result-grid fade-in">
+        <div class="stat">
+          <p class="stat-label">Age</p>
+          <p class="stat-val" id="sAge"></p>
+          <p class="stat-sub" id="sAgeSub"></p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Days lived</p>
+          <p class="stat-val" id="sDays"></p>
+          <p class="stat-sub">total days</p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Next birthday</p>
+          <p class="stat-val" id="sNext"></p>
+          <p class="stat-sub" id="sNextDate"></p>
+        </div>
+        <div class="stat">
+          <p class="stat-label">Zodiac</p>
+          <p class="stat-val" id="sZodiac"></p>
+          <p class="stat-sub" id="sZodiacSign"></p>
+        </div>
+      </div>
+
+
+      <!-- Year progress bar -->
+      <div class="card fade-in">
+        <p class="card-title">Year progress at birth</p>
+        <div class="progress-label">
+          <span id="progLabel"></span>
+          <span id="progPct"></span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="yearBar" style="width: 0%;"></div>
+        </div>
+      </div>
+
+
+      <!-- Detailed info -->
+      <div class="card fade-in">
+        <p class="card-title">Lifetime at a glance</p>
+
+        <div class="info-row">
+          <span class="info-key"><span class="icon">📅</span> Full date</span>
+          <span class="info-val" id="iFullDate"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">🌙</span> Zodiac sign</span>
+          <span class="info-val" id="iZodiac"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">☀️</span> Season (N. hemisphere)</span>
+          <span class="info-val" id="iSeason"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">⏰</span> Hours lived</span>
+          <span class="info-val" id="iHours"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">📆</span> Weeks lived</span>
+          <span class="info-val" id="iWeeks"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">🗓️</span> Months lived</span>
+          <span class="info-val" id="iMonths"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">#️⃣</span> Life number</span>
+          <span class="info-val" id="iLifeNum"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">🔄</span> Leap year birth?</span>
+          <span class="info-val" id="iLeap"></span>
+        </div>
+        <div class="info-row">
+          <span class="info-key"><span class="icon">🏆</span> Day of year</span>
+          <span class="info-val" id="iDayOfYear"></span>
+        </div>
+      </div>
+
+
+      <!-- Milestone birthdays -->
+      <div class="card fade-in">
+        <p class="card-title">Upcoming milestone birthdays</p>
+        <div class="pill-wrap" id="milestones"></div>
+      </div>
+
+
+      <!-- Day in other languages -->
+      <div class="card fade-in">
+        <p class="card-title">Your birth day in other languages</p>
+        <div class="lang-grid" id="langGrid"></div>
+      </div>
+
+    </div>
+    <!-- end #results -->
+
+  </div>
+  <!-- end .wrap -->
+
+
+  <!-- Link JavaScript file — always at BOTTOM of body -->
+  <script src="script.js"></script>
+
+</body>
+</html>
